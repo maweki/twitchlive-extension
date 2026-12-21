@@ -5,6 +5,7 @@
 import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
 import St from 'gi://St';
 import GObject from 'gi://GObject';
+import Clutter from 'gi://Clutter';
 
 import * as Icons from './icons.js';
 
@@ -16,7 +17,7 @@ class StreamerMenuItem extends PopupMenu.PopupBaseMenuItem {
     this._streamer = streamername;
 
     this._layout = {};
-    this._wrapBox = new St.BoxLayout({ vertical: true });
+    this._wrapBox = new St.BoxLayout({ orientation: Clutter.Orientation.VERTICAL });
     this._firstLine = new St.BoxLayout();
 
     this._layout.streamer_icon = Icons.get_streamericon(login, "streamer-icon streamer-menuitem");
